@@ -52,8 +52,8 @@ contract OnlyOwnerIntegrationTest is BaseTest {
         morpho.enableIrm(irmFuzz);
     }
 
-    function testEnableIrmAlreadySet() public {
-        vm.prank(OWNER);
+    function testBacktraceEnableIrmAlreadySet() public {
+        // vm.prank(OWNER);
         vm.expectRevert(bytes(ErrorsLib.ALREADY_SET));
         morpho.enableIrm(address(irm));
     }

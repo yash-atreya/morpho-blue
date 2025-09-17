@@ -83,8 +83,8 @@ contract CallbacksIntegrationTest is
         assertEq(loanToken.balanceOf(address(morpho)), amount, "balanceOf");
     }
 
-    function testFlashLoanZero() public {
-        vm.expectRevert(bytes(ErrorsLib.ZERO_ASSETS));
+    function testBacktraceFlashLoanZero() public {
+        vm.expectRevert(bytes(ErrorsLib.MAX_LLTV_EXCEEDED));
         morpho.flashLoan(address(loanToken), 0, abi.encode(this.testFlashLoan.selector, hex""));
     }
 

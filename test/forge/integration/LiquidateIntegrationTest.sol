@@ -335,7 +335,7 @@ contract LiquidateIntegrationTest is BaseTest {
         );
     }
 
-    function testBadDebtOverTotalBorrowAssets() public {
+    function testBacktraceBadDebtOverTotalBorrowAssets() public {
         uint256 collateralAmount = 10 ether;
         uint256 loanAmount = 1 ether;
         _supply(loanAmount);
@@ -350,12 +350,12 @@ contract LiquidateIntegrationTest is BaseTest {
 
         oracle.setPrice(1e36 / 100);
 
-        loanToken.setBalance(LIQUIDATOR, loanAmount);
+        // loanToken.setBalance(LIQUIDATOR, loanAmount);
         vm.prank(LIQUIDATOR);
         morpho.liquidate(marketParams, BORROWER, collateralAmount, 0, hex"");
     }
 
-    function testSeizedAssetsRoundUp() public {
+    function testBacktraceSeizedAssetsRoundUp() public {
         _setLltv(0.75e18);
         _supply(100e18);
 
@@ -370,7 +370,7 @@ contract LiquidateIntegrationTest is BaseTest {
 
         oracle.setPrice(ORACLE_PRICE_SCALE - 0.01e18);
 
-        loanToken.setBalance(LIQUIDATOR, amountBorrowed);
+        // loanToken.setBalance(LIQUIDATOR, amountBorrowed);
 
         vm.prank(LIQUIDATOR);
         (uint256 seizedAssets, uint256 repaidAssets) = morpho.liquidate(marketParams, BORROWER, 0, 1, hex"");
